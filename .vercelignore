@@ -1,0 +1,7 @@
+data/
+.env
+public/uploads/products/
+node_modules/
+.claude/
+audit.mjs
+verify.mjs

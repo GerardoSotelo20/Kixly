@@ -1,6 +1,6 @@
 require('dotenv').config();
 const { run, get, all } = require('../models/db');
-const bcrypt = require('bcrypt');
+const bcrypt = require('bcryptjs');
 const { v4: uuidv4 } = require('uuid');
 
 async function init() {

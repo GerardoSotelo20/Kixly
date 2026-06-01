@@ -1,7 +1,7 @@
 const router = require('express').Router();
 const { run, get, all } = require('../models/db');
 const { verifyToken } = require('../middleware/auth');
-const bcrypt = require('bcrypt');
+const bcrypt = require('bcryptjs');
 const { body, validationResult } = require('express-validator');
 
 router.get('/:username', async (req, res) => {

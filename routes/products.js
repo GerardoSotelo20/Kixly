@@ -10,9 +10,13 @@ const { validateProduct, handleValidation, uploadLimiter } = require('../middlew
 const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 const MAX_SIZE = parseInt(process.env.MAX_FILE_SIZE_MB || '5') * 1024 * 1024;
 
+const IS_PROD = process.env.NODE_ENV === 'production';
+
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
-    const dir = path.join(__dirname, '../public/uploads/products');
+    const dir = IS_PROD
+      ? '/tmp/uploads/products'
+      : path.join(__dirname, '../public/uploads/products');
     fs.mkdirSync(dir, { recursive: true });
     cb(null, dir);
   },
