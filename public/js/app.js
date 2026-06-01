@@ -450,7 +450,8 @@ function addToCart(product) {
   saveCart();
   updateCartUI();
   showToast('Añadido al carrito 🛒', 'success');
-  toggleCart();
+  // Abrir el panel solo si está cerrado; nunca cerrarlo al añadir
+  if (document.getElementById('cartPanel').classList.contains('hidden')) toggleCart();
 }
 
 function removeFromCart(productId) {
@@ -511,7 +512,8 @@ function toggleCart() {
 
 function checkout() {
   if (!state.cart.length) return;
-  toggleCart();
+  // Cerrar el panel antes de navegar al checkout
+  if (!document.getElementById('cartPanel').classList.contains('hidden')) toggleCart();
   showPage('checkout');
 }
 
