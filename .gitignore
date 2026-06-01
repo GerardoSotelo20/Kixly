@@ -1,0 +1,11 @@
+node_modules/
+data/
+.env
+public/uploads/products/
+*.db
+*.db-shm
+*.db-wal
+npm-debug.log*
+.DS_Store
+Thumbs.db
+verify.mjs

@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SneakerVault – Compra y vende zapatillas con autenticidad garantizada y pago seguro en custodia." />
+  <meta name="theme-color" content="#0f0f0f" />
+  <title>SneakerVault – Marketplace de Sneakers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="/" class="nav-logo" onclick="showPage('home');return false">
+      <span class="logo-icon">👟</span>
+      <span class="logo-text">Sneaker<strong>Vault</strong></span>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#" onclick="showPage('catalog');return false">Catálogo</a>
+      <a href="#" onclick="showPage('sell');return false">Vender</a>
+      <a href="#" onclick="showPage('home');document.getElementById('howSection').scrollIntoView({behavior:'smooth'});return false">¿Cómo funciona?</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="btn-icon" onclick="showPage('catalog')" title="Buscar">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </button>
+      <button class="btn-icon cart-btn" onclick="toggleCart()" title="Carrito" id="cartBtn">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="cart-badge hidden" id="cartBadge">0</span>
+      </button>
+      <button class="btn-icon" onclick="toggleNotifications()" title="Notificaciones" id="notifBtn">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span class="notif-badge hidden" id="notifBadge">0</span>
+      </button>
+      <div class="nav-auth" id="navAuth">
+        <button class="btn btn-outline" onclick="openModal('loginModal')">Entrar</button>
+        <button class="btn btn-primary" onclick="openModal('registerModal')">Registro</button>
+      </div>
+      <div class="nav-user hidden" id="navUser">
+        <div class="user-menu-trigger" onclick="toggleUserMenu()">
+          <img id="navAvatar" src="/img/default-avatar.png" alt="Avatar" class="nav-avatar" />
+          <span id="navUsername"></span>
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+        <div class="user-dropdown hidden" id="userDropdown">
+          <a href="#" onclick="showPage('profile');return false"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Mi Perfil</a>
+          <a href="#" onclick="showPage('dashboard');return false"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Panel</a>
+          <a href="#" onclick="showPage('messages');return false"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Mensajes</a>
+          <a href="#" onclick="showPage('sell');return false"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>Publicar</a>
+          <div id="adminMenuItems" class="hidden">
+            <hr/>
+            <a href="#" onclick="showPage('admin');return false"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93A10 10 0 0 0 2 10M5 20.07A10 10 0 0 0 22 14"/></svg>Administración</a>
+          </div>
+          <hr/>
+          <a href="#" onclick="logout();return false" class="danger"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Salir</a>
+        </div>
+      </div>
+      <button class="hamburger" id="hamburger" onclick="toggleMobileMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- NOTIFICATIONS PANEL -->
+<div class="notif-panel hidden" id="notifPanel">
+  <div class="notif-header">
+    <h3>Notificaciones</h3>
+    <button onclick="markNotifsRead()">Marcar como leídas</button>
+  </div>
+  <div id="notifList"><p class="empty-state">No hay notificaciones</p></div>
+</div>
+
+<!-- CART PANEL -->
+<div class="cart-overlay hidden" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-panel hidden" id="cartPanel">
+  <div class="cart-header">
+    <h3>Tu carrito</h3>
+    <button onclick="toggleCart()" class="btn-icon"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+  </div>
+  <div id="cartItems" class="cart-items"></div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total"><span>Total</span><strong id="cartTotal">0€</strong></div>
+    <div class="cart-trust">
+      <span class="badge-secure"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Pago seguro en custodia</span>
+    </div>
+    <button class="btn btn-primary w-full" onclick="checkout()">Proceder al pago →</button>
+  </div>
+  <div id="cartEmpty" class="cart-empty">
+    <svg width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+    <p>Tu carrito está vacío</p>
+    <button class="btn btn-outline" onclick="toggleCart();showPage('catalog')">Ver catálogo</button>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<main id="app">
+
+  <!-- HOME PAGE -->
+  <div id="page-home">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-bg">
+        <div class="hero-orb hero-orb-1"></div>
+        <div class="hero-orb hero-orb-2"></div>
+      </div>
+      <div class="hero-content">
+        <div class="hero-badge">🔒 Compra 100% protegida con sistema de custodia</div>
+        <h1 class="hero-title">El marketplace de<br/><span class="gradient-text">sneakers</span> más seguro</h1>
+        <p class="hero-subtitle">Compra y vende zapatillas auténticas con verificación de autenticidad, pago en custodia y protección total para comprador y vendedor.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-lg" onclick="showPage('catalog')">Explorar catálogo →</button>
+          <button class="btn btn-ghost btn-lg" onclick="showPage('sell')">Vender mis zapatillas</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><strong>+10K</strong><span>Zapatillas</span></div>
+          <div class="stat-divider"></div>
+          <div class="stat"><strong>+5K</strong><span>Vendedores</span></div>
+          <div class="stat-divider"></div>
+          <div class="stat"><strong>4.9★</strong><span>Valoración</span></div>
+          <div class="stat-divider"></div>
+          <div class="stat"><strong>100%</strong><span>Seguro</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-shoe-showcase">
+          <div class="shoe-float shoe-1">
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&q=80" alt="Jordan 1" />
+            <div class="shoe-tag">🔒 Verificado</div>
+          </div>
+          <div class="shoe-float shoe-2">
+            <img src="https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=400&q=80" alt="Yeezy" />
+            <div class="shoe-tag">🔥 Más vendido</div>
+          </div>
+          <div class="shoe-float shoe-3">
+            <img src="https://images.unsplash.com/photo-1600269452121-4f2416e55c28?w=400&q=80" alt="Dunk" />
+            <div class="shoe-tag">⚡ Nuevo hoy</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRUST BADGES -->
+    <section class="trust-section">
+      <div class="container">
+        <div class="trust-grid">
+          <div class="trust-card">
+            <div class="trust-icon">🛡️</div>
+            <h3>Pago en Custodia</h3>
+            <p>Tu dinero se retiene de forma segura hasta que confirmas la recepción del producto en perfectas condiciones.</p>
+          </div>
+          <div class="trust-card">
+            <div class="trust-icon">✅</div>
+            <h3>Autenticidad Verificada</h3>
+            <p>Nuestro equipo verifica la autenticidad de los productos antes de aprobar el sello "Verificado".</p>
+          </div>
+          <div class="trust-card">
+            <div class="trust-icon">🔐</div>
+            <h3>Pago Seguro PCI</h3>
+            <p>Procesamos pagos con Stripe bajo estándares PCI-DSS. Nunca almacenamos datos de tu tarjeta.</p>
+          </div>
+          <div class="trust-card">
+            <div class="trust-icon">↩️</div>
+            <h3>Política de Devolución</h3>
+            <p>Si el producto no corresponde con la descripción, gestionamos la devolución y el reembolso completo.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED PRODUCTS -->
+    <section class="featured-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Destacados</h2>
+            <p>Los más populares del momento</p>
+          </div>
+          <button class="btn btn-outline" onclick="showPage('catalog')">Ver todos →</button>
+        </div>
+        <div class="products-grid" id="featuredProducts">
+          <div class="skeleton-grid">
+            <div class="skeleton-card"></div><div class="skeleton-card"></div>
+            <div class="skeleton-card"></div><div class="skeleton-card"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="how-section" id="howSection">
+      <div class="container">
+        <div class="section-header centered">
+          <h2>¿Cómo funciona?</h2>
+          <p>Comprar y vender de forma segura en 3 pasos</p>
+        </div>
+        <div class="steps-grid">
+          <div class="step">
+            <div class="step-number">01</div>
+            <h3>Encuentra o publica</h3>
+            <p>Busca la zapatilla que quieres o publica la tuya con fotos y descripción detallada.</p>
+          </div>
+          <div class="step-arrow">→</div>
+          <div class="step">
+            <div class="step-number">02</div>
+            <h3>Pago en custodia</h3>
+            <p>Realiza el pago de forma segura. Los fondos quedan en custodia hasta que confirmes la recepción.</p>
+          </div>
+          <div class="step-arrow">→</div>
+          <div class="step">
+            <div class="step-number">03</div>
+            <h3>Confirma y valora</h3>
+            <p>Recibe tu pedido, confirma que todo está bien y el pago se libera al vendedor automáticamente.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BRANDS -->
+    <section class="brands-section">
+      <div class="container">
+        <h2 class="brands-title">Encuentra tu marca favorita</h2>
+        <div class="brands-grid" id="brandsGrid">
+          <div class="brand-chip" onclick="filterByBrand('Nike')">Nike</div>
+          <div class="brand-chip" onclick="filterByBrand('Adidas')">Adidas</div>
+          <div class="brand-chip" onclick="filterByBrand('Jordan')">Jordan</div>
+          <div class="brand-chip" onclick="filterByBrand('New Balance')">New Balance</div>
+          <div class="brand-chip" onclick="filterByBrand('Converse')">Converse</div>
+          <div class="brand-chip" onclick="filterByBrand('Vans')">Vans</div>
+          <div class="brand-chip" onclick="filterByBrand('Puma')">Puma</div>
+          <div class="brand-chip" onclick="filterByBrand('Reebok')">Reebok</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA SELL -->
+    <section class="cta-sell">
+      <div class="container">
+        <div class="cta-card">
+          <div class="cta-content">
+            <h2>¿Tienes zapatillas que vender?</h2>
+            <p>Publica gratis en minutos y llega a miles de compradores apasionados por los sneakers.</p>
+            <button class="btn btn-primary btn-lg" onclick="showPage('sell')">Empezar a vender →</button>
+          </div>
+          <div class="cta-decoration">💰</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- CATALOG PAGE -->
+  <div id="page-catalog" class="hidden">
+    <div class="catalog-layout">
+      <!-- FILTERS SIDEBAR -->
+      <aside class="filters-sidebar" id="filtersSidebar">
+        <div class="filters-header">
+          <h3>Filtros</h3>
+          <button class="btn-text" onclick="clearFilters()">Limpiar</button>
+        </div>
+        <div class="filter-group">
+          <label>Búsqueda</label>
+          <div class="search-input-wrap">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            <input type="text" id="searchInput" placeholder="Marca, modelo, colorway..." onkeyup="debounceSearch()" />
+          </div>
+        </div>
+        <div class="filter-group">
+          <label>Marca</label>
+          <div class="filter-chips" id="brandChips">
+            <div class="filter-chip active" data-value="" onclick="setBrandFilter('')">Todas</div>
+            <div class="filter-chip" data-value="Nike" onclick="setBrandFilter('Nike')">Nike</div>
+            <div class="filter-chip" data-value="Adidas" onclick="setBrandFilter('Adidas')">Adidas</div>
+            <div class="filter-chip" data-value="Jordan" onclick="setBrandFilter('Jordan')">Jordan</div>
+            <div class="filter-chip" data-value="New Balance" onclick="setBrandFilter('New Balance')">New Balance</div>
+            <div class="filter-chip" data-value="Converse" onclick="setBrandFilter('Converse')">Converse</div>
+            <div class="filter-chip" data-value="Vans" onclick="setBrandFilter('Vans')">Vans</div>
+          </div>
+        </div>
+        <div class="filter-group">
+          <label>Condición</label>
+          <div class="filter-chips" id="conditionChips">
+            <div class="filter-chip active" data-value="" onclick="setConditionFilter('')">Todas</div>
+            <div class="filter-chip" data-value="new" onclick="setConditionFilter('new')">Nuevo</div>
+            <div class="filter-chip" data-value="like_new" onclick="setConditionFilter('like_new')">Como nuevo</div>
+            <div class="filter-chip" data-value="good" onclick="setConditionFilter('good')">Buen estado</div>
+            <div class="filter-chip" data-value="fair" onclick="setConditionFilter('fair')">Aceptable</div>
+          </div>
+        </div>
+        <div class="filter-group">
+          <label>Precio (€)</label>
+          <div class="price-range">
+            <input type="number" id="minPrice" placeholder="Mín" onchange="applyFilters()" min="0" />
+            <span>—</span>
+            <input type="number" id="maxPrice" placeholder="Máx" onchange="applyFilters()" min="0" />
+          </div>
+        </div>
+        <div class="filter-group">
+          <label>Talla (EU)</label>
+          <input type="number" id="sizeFilter" placeholder="Ej: 42" onchange="applyFilters()" min="30" max="55" step="0.5" />
+        </div>
+        <div class="filter-group">
+          <label>Género</label>
+          <div class="filter-chips" id="genderChips">
+            <div class="filter-chip active" data-value="" onclick="setGenderFilter('')">Todos</div>
+            <div class="filter-chip" data-value="men" onclick="setGenderFilter('men')">Hombre</div>
+            <div class="filter-chip" data-value="women" onclick="setGenderFilter('women')">Mujer</div>
+            <div class="filter-chip" data-value="kids" onclick="setGenderFilter('kids')">Niños</div>
+          </div>
+        </div>
+        <button class="btn btn-primary w-full" onclick="applyFilters()">Aplicar filtros</button>
+      </aside>
+
+      <!-- PRODUCTS -->
+      <div class="catalog-main">
+        <div class="catalog-header">
+          <div class="catalog-title-area">
+            <h2 id="catalogTitle">Catálogo</h2>
+            <span class="results-count" id="resultsCount"></span>
+          </div>
+          <div class="catalog-controls">
+            <button class="btn-icon" id="filterToggle" onclick="toggleFiltersSidebar()">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="4" y1="6" x2="20" y2="6"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
+              Filtros
+            </button>
+            <select class="select-sort" id="sortSelect" onchange="applyFilters()">
+              <option value="newest">Más recientes</option>
+              <option value="price_asc">Precio: menor a mayor</option>
+              <option value="price_desc">Precio: mayor a menor</option>
+              <option value="popular">Más populares</option>
+              <option value="verified">Verificados primero</option>
+            </select>
+          </div>
+        </div>
+        <div class="products-grid" id="catalogProducts"></div>
+        <div class="pagination" id="pagination"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCT DETAIL PAGE -->
+  <div id="page-product" class="hidden">
+    <div class="container">
+      <button class="btn-back" onclick="goBack()">← Volver</button>
+      <div class="product-detail" id="productDetail"></div>
+    </div>
+  </div>
+
+  <!-- SELL PAGE -->
+  <div id="page-sell" class="hidden">
+    <div class="container container-narrow">
+      <h1>Publicar zapatillas</h1>
+      <p class="page-subtitle">Describe tu producto con detalle para vender más rápido.</p>
+      <form class="sell-form" id="sellForm" onsubmit="submitProduct(event)">
+        <div class="form-section">
+          <h3>Fotos del producto</h3>
+          <div class="upload-area" id="uploadArea" onclick="document.getElementById('imageInput').click()">
+            <svg width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            <p>Arrastra o haz clic para subir fotos</p>
+            <span>JPEG, PNG, WebP · Máx 5MB por imagen · Hasta 8 fotos</span>
+            <input type="file" id="imageInput" multiple accept="image/jpeg,image/png,image/webp" style="display:none" onchange="previewImages()" />
+          </div>
+          <div class="image-preview-grid" id="imagePreviewGrid"></div>
+        </div>
+        <div class="form-section">
+          <h3>Información básica</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Marca *</label>
+              <select name="brand" required onchange="updateTitle()">
+                <option value="">Selecciona marca</option>
+                <option>Nike</option><option>Adidas</option><option>Jordan</option>
+                <option>New Balance</option><option>Converse</option><option>Vans</option>
+                <option>Puma</option><option>Reebok</option><option>Asics</option>
+                <option>Salomon</option><option>On Running</option><option>Hoka</option>
+                <option>Otra</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Modelo *</label>
+              <input type="text" name="model" placeholder="Ej: Air Jordan 1 Retro High OG" required onchange="updateTitle()" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Colorway</label>
+              <input type="text" name="colorway" placeholder='Ej: "Chicago"' onchange="updateTitle()" />
+            </div>
+            <div class="form-group">
+              <label>Color principal</label>
+              <input type="text" name="color" placeholder="Ej: Rojo/Blanco/Negro" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Título del anuncio</label>
+            <input type="text" name="title" id="productTitle" placeholder="Se genera automáticamente" required />
+          </div>
+        </div>
+        <div class="form-section">
+          <h3>Talla y condición</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Talla *</label>
+              <input type="number" name="size" placeholder="42" min="20" max="70" step="0.5" required />
+            </div>
+            <div class="form-group">
+              <label>Sistema de tallas</label>
+              <select name="size_system">
+                <option value="EU">EU</option><option value="US">US</option>
+                <option value="UK">UK</option><option value="CM">CM</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Género</label>
+              <select name="gender">
+                <option value="unisex">Unisex</option><option value="men">Hombre</option>
+                <option value="women">Mujer</option><option value="kids">Niños</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Condición *</label>
+            <div class="condition-selector">
+              <label class="condition-option"><input type="radio" name="condition" value="new" required /><span class="condition-badge new">Nuevo/DS</span><small>Sin usar, con caja original</small></label>
+              <label class="condition-option"><input type="radio" name="condition" value="like_new" /><span class="condition-badge like_new">Como nuevo</span><small>Usado 1-2 veces, impecable</small></label>
+              <label class="condition-option"><input type="radio" name="condition" value="good" /><span class="condition-badge good">Buen estado</span><small>Uso normal, poca desgaste</small></label>
+              <label class="condition-option"><input type="radio" name="condition" value="fair" /><span class="condition-badge fair">Aceptable</span><small>Uso visible pero funcional</small></label>
+            </div>
+          </div>
+        </div>
+        <div class="form-section">
+          <h3>Precio y envío</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Precio de venta (€) *</label>
+              <div class="input-prefix"><span>€</span><input type="number" name="price" placeholder="0.00" min="1" step="0.01" required /></div>
+            </div>
+            <div class="form-group">
+              <label>Precio original (€)</label>
+              <div class="input-prefix"><span>€</span><input type="number" name="original_price" placeholder="0.00" min="0" step="0.01" /></div>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Gastos de envío (€)</label>
+              <div class="input-prefix"><span>€</span><input type="number" name="shipping_cost" placeholder="6.99" min="0" step="0.01" /></div>
+            </div>
+            <div class="form-group">
+              <label>Tiempo de envío</label>
+              <select name="shipping_time">
+                <option value="1-2 días hábiles">1-2 días hábiles</option>
+                <option value="3-5 días hábiles" selected>3-5 días hábiles</option>
+                <option value="5-7 días hábiles">5-7 días hábiles</option>
+              </select>
+            </div>
+          </div>
+          <div class="fee-info">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            SneakerVault cobra un 10% de comisión sobre el precio de venta. El resto te lo transferimos directamente.
+          </div>
+        </div>
+        <div class="form-section">
+          <h3>Descripción</h3>
+          <textarea name="description" placeholder="Describe el estado, historial, accesorios incluidos (caja, factura, bolsa)..." rows="5" maxlength="2000"></textarea>
+          <div class="form-group">
+            <label>Etiquetas (separadas por comas)</label>
+            <input type="text" name="tags" placeholder="retro, deadstock, chicago, og" />
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-outline" onclick="showPage('home')">Cancelar</button>
+          <button type="submit" class="btn btn-primary btn-lg">Publicar anuncio →</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div id="page-dashboard" class="hidden">
+    <div class="container">
+      <h1>Mi Panel</h1>
+      <div class="dashboard-tabs">
+        <button class="tab-btn active" onclick="switchTab('tab-listings')">Mis anuncios</button>
+        <button class="tab-btn" onclick="switchTab('tab-sales')">Ventas</button>
+        <button class="tab-btn" onclick="switchTab('tab-purchases')">Compras</button>
+        <button class="tab-btn" onclick="switchTab('tab-favorites')">Favoritos</button>
+        <button class="tab-btn" onclick="switchTab('tab-settings')">Configuración</button>
+      </div>
+      <div id="tab-listings" class="tab-content">
+        <div class="tab-header">
+          <h3>Mis anuncios</h3>
+          <button class="btn btn-primary" onclick="showPage('sell')">+ Nuevo anuncio</button>
+        </div>
+        <div id="myListings" class="products-grid"></div>
+      </div>
+      <div id="tab-sales" class="tab-content hidden">
+        <h3>Mis ventas</h3>
+        <div id="mySales" class="orders-list"></div>
+      </div>
+      <div id="tab-purchases" class="tab-content hidden">
+        <h3>Mis compras</h3>
+        <div id="myPurchases" class="orders-list"></div>
+      </div>
+      <div id="tab-favorites" class="tab-content hidden">
+        <h3>Favoritos</h3>
+        <div id="myFavorites" class="products-grid"></div>
+      </div>
+      <div id="tab-settings" class="tab-content hidden">
+        <div class="settings-grid">
+          <div class="settings-card">
+            <h3>Editar perfil</h3>
+            <form onsubmit="updateProfile(event)">
+              <div class="form-group"><label>Nombre completo</label><input type="text" id="settingName" /></div>
+              <div class="form-group"><label>Biografía</label><textarea id="settingBio" rows="3"></textarea></div>
+              <div class="form-group"><label>Ubicación</label><input type="text" id="settingLocation" /></div>
+              <button type="submit" class="btn btn-primary">Guardar cambios</button>
+            </form>
+          </div>
+          <div class="settings-card">
+            <h3>Seguridad</h3>
+            <form onsubmit="changePassword(event)">
+              <div class="form-group"><label>Contraseña actual</label><input type="password" id="currentPwd" /></div>
+              <div class="form-group"><label>Nueva contraseña</label><input type="password" id="newPwd" /><small>Mín 8 caracteres, 1 mayúscula, 1 número, 1 especial</small></div>
+              <button type="submit" class="btn btn-primary">Cambiar contraseña</button>
+            </form>
+            <hr/>
+            <div class="totp-section" id="totpSection">
+              <h4>Autenticación de dos factores (2FA)</h4>
+              <p id="totpStatus"></p>
+              <button class="btn btn-outline" id="totpBtn" onclick="setup2FA()">Activar 2FA</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROFILE PAGE -->
+  <div id="page-profile" class="hidden">
+    <div class="container">
+      <div id="profileContent"></div>
+    </div>
+  </div>
+
+  <!-- MESSAGES PAGE -->
+  <div id="page-messages" class="hidden">
+    <div class="container">
+      <h1>Mensajes</h1>
+      <div class="messages-layout">
+        <div class="conversations-list" id="conversationsList"></div>
+        <div class="chat-area" id="chatArea">
+          <div class="chat-placeholder">
+            <svg width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <p>Selecciona una conversación</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN PAGE -->
+  <div id="page-admin" class="hidden">
+    <div class="container">
+      <h1>Panel de Administración</h1>
+      <div class="admin-stats" id="adminStats"></div>
+      <div class="dashboard-tabs">
+        <button class="tab-btn active" onclick="switchAdminTab('admin-users')">Usuarios</button>
+        <button class="tab-btn" onclick="switchAdminTab('admin-products')">Productos</button>
+        <button class="tab-btn" onclick="switchAdminTab('admin-reports')">Reportes</button>
+        <button class="tab-btn" onclick="switchAdminTab('admin-orders')">Pedidos</button>
+      </div>
+      <div id="admin-users" class="tab-content"><div id="adminUsersTable"></div></div>
+      <div id="admin-products" class="tab-content hidden"><div id="adminProductsTable"></div></div>
+      <div id="admin-reports" class="tab-content hidden"><div id="adminReportsTable"></div></div>
+      <div id="admin-orders" class="tab-content hidden"><div id="adminOrdersTable"></div></div>
+    </div>
+  </div>
+
+  <!-- CHECKOUT PAGE -->
+  <div id="page-checkout" class="hidden">
+    <div class="container container-narrow">
+      <h1>Confirmar pedido</h1>
+      <div class="checkout-layout">
+        <div class="checkout-main">
+          <div class="checkout-section">
+            <h3>Dirección de envío</h3>
+            <form id="shippingForm">
+              <div class="form-row">
+                <div class="form-group"><label>Nombre *</label><input type="text" id="shipName" required /></div>
+                <div class="form-group"><label>Apellidos *</label><input type="text" id="shipSurname" required /></div>
+              </div>
+              <div class="form-group"><label>Dirección *</label><input type="text" id="shipAddress" required /></div>
+              <div class="form-row">
+                <div class="form-group"><label>Ciudad *</label><input type="text" id="shipCity" required /></div>
+                <div class="form-group"><label>CP *</label><input type="text" id="shipZip" required /></div>
+              </div>
+              <div class="form-group"><label>País *</label>
+                <select id="shipCountry">
+                  <option value="ES">España</option>
+                  <option value="MX">México</option>
+                  <option value="AR">Argentina</option>
+                  <option value="CO">Colombia</option>
+                </select>
+              </div>
+            </form>
+          </div>
+          <div class="checkout-section">
+            <h3>Método de pago</h3>
+            <div class="payment-info">
+              <div class="payment-badge">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+                Pago seguro con Stripe
+              </div>
+              <p>Los datos de tu tarjeta son procesados directamente por Stripe bajo cifrado TLS/AES-256. Nunca almacenamos tu información bancaria.</p>
+              <div id="stripeElement" class="stripe-element">
+                <div class="mock-card-form">
+                  <div class="form-group"><label>Número de tarjeta</label><input type="text" placeholder="4242 4242 4242 4242" maxlength="19" /></div>
+                  <div class="form-row">
+                    <div class="form-group"><label>Vencimiento</label><input type="text" placeholder="MM/YY" maxlength="5" /></div>
+                    <div class="form-group"><label>CVV</label><input type="text" placeholder="123" maxlength="4" /></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="checkout-summary" id="checkoutSummary"></div>
+      </div>
+      <div class="checkout-actions">
+        <button class="btn btn-outline" onclick="showPage('catalog')">← Seguir comprando</button>
+        <button class="btn btn-primary btn-lg" onclick="placeOrder()">Confirmar y pagar →</button>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-top">
+    <div class="container footer-grid">
+
+      <!-- Brand col -->
+      <div class="footer-brand">
+        <a href="/" class="nav-logo" onclick="showPage('home');return false">
+          <span class="logo-icon">👟</span>
+          <span class="logo-text">Sneaker<strong>Vault</strong></span>
+        </a>
+        <p class="footer-tagline">El marketplace de sneakers más seguro de habla hispana. Compra y vende con total confianza.</p>
+        <div class="footer-trust-pills">
+          <span class="trust-pill">🛡️ Pago en custodia</span>
+          <span class="trust-pill">✅ Autenticidad verificada</span>
+          <span class="trust-pill">🔐 SSL cifrado</span>
+        </div>
+      </div>
+
+      <!-- Marketplace col -->
+      <div class="footer-col">
+        <h4>Marketplace</h4>
+        <ul>
+          <li><a href="#" onclick="showPage('catalog');return false">Explorar catálogo</a></li>
+          <li><a href="#" onclick="showPage('sell');return false">Vender zapatillas</a></li>
+          <li><a href="#" onclick="showPage('home');document.getElementById('howSection').scrollIntoView({behavior:'smooth'});return false">¿Cómo funciona?</a></li>
+          <li><a href="#" onclick="filterByBrand('Nike');return false">Nike</a></li>
+          <li><a href="#" onclick="filterByBrand('Adidas');return false">Adidas</a></li>
+          <li><a href="#" onclick="filterByBrand('Jordan');return false">Jordan</a></li>
+          <li><a href="#" onclick="filterByBrand('New Balance');return false">New Balance</a></li>
+        </ul>
+      </div>
+
+      <!-- Soporte col -->
+      <div class="footer-col">
+        <h4>Soporte</h4>
+        <ul>
+          <li><a href="#">Centro de ayuda</a></li>
+          <li><a href="#">Política de devoluciones</a></li>
+          <li><a href="#">Resolución de disputas</a></li>
+          <li><a href="#">Verificación de autenticidad</a></li>
+          <li><a href="#">Guía para vendedores</a></li>
+          <li><a href="#">Contacto</a></li>
+        </ul>
+      </div>
+
+      <!-- Legal col -->
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Términos de uso</a></li>
+          <li><a href="#">Política de privacidad</a></li>
+          <li><a href="#">Política de cookies</a></li>
+          <li><a href="#">Aviso legal</a></li>
+        </ul>
+        <h4 style="margin-top:20px">Síguenos</h4>
+        <div class="footer-social">
+          <a href="#" class="social-btn" aria-label="Instagram">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a href="#" class="social-btn" aria-label="TikTok">
+            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.34 6.34 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.79 1.54V6.78a4.85 4.85 0 0 1-1.02-.09z"/></svg>
+          </a>
+          <a href="#" class="social-btn" aria-label="Twitter / X">
+            <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container footer-bottom-inner">
+      <span>© 2025 SneakerVault. Todos los derechos reservados.</span>
+      <div class="footer-payment-icons">
+        <span class="payment-icon" title="Visa">VISA</span>
+        <span class="payment-icon" title="Mastercard">MC</span>
+        <span class="payment-icon" title="Stripe">Stripe</span>
+        <span class="payment-icon" title="PayPal">PayPal</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- MODALS -->
+<div class="modal-overlay hidden" id="loginModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('loginModal')">×</button>
+    <div class="modal-logo">👟 SneakerVault</div>
+    <h2>Iniciar sesión</h2>
+    <form onsubmit="login(event)">
+      <div class="form-group"><label>Email</label><input type="email" id="loginEmail" required autocomplete="email" /></div>
+      <div class="form-group"><label>Contraseña</label>
+        <div class="input-eye"><input type="password" id="loginPwd" required autocomplete="current-password" /><button type="button" onclick="togglePwd('loginPwd')">👁</button></div>
+      </div>
+      <div id="twoFAField" class="form-group hidden"><label>Código 2FA</label><input type="text" id="loginTOTP" maxlength="6" placeholder="6 dígitos" /></div>
+      <button type="submit" class="btn btn-primary w-full">Entrar →</button>
+    </form>
+    <div class="modal-divider"><span>o</span></div>
+    <button class="btn btn-google w-full">
+      <svg width="18" height="18" viewBox="0 0 24 24"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+      Continuar con Google
+    </button>
+    <p class="modal-footer">¿No tienes cuenta? <a href="#" onclick="closeModal('loginModal');openModal('registerModal')">Regístrate</a></p>
+  </div>
+</div>
+
+<div class="modal-overlay hidden" id="registerModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('registerModal')">×</button>
+    <div class="modal-logo">👟 SneakerVault</div>
+    <h2>Crear cuenta</h2>
+    <form onsubmit="register(event)">
+      <div class="form-row">
+        <div class="form-group"><label>Nombre completo</label><input type="text" id="regName" autocomplete="name" /></div>
+        <div class="form-group"><label>Username *</label><input type="text" id="regUsername" required minlength="3" maxlength="30" pattern="[a-zA-Z0-9_]+" autocomplete="username" /></div>
+      </div>
+      <div class="form-group"><label>Email *</label><input type="email" id="regEmail" required autocomplete="email" /></div>
+      <div class="form-group"><label>Contraseña *</label>
+        <div class="input-eye"><input type="password" id="regPwd" required autocomplete="new-password" /><button type="button" onclick="togglePwd('regPwd')">👁</button></div>
+        <div class="password-strength" id="pwdStrength"></div>
+        <small>Mín 8 caracteres, 1 mayúscula, 1 número, 1 carácter especial (!@#$%^&*)</small>
+      </div>
+      <label class="checkbox-label"><input type="checkbox" required /> Acepto los <a href="#">Términos de uso</a> y la <a href="#">Política de privacidad</a></label>
+      <label class="checkbox-label"><input type="checkbox" id="cookieConsent" /> Acepto el uso de cookies para mejorar la experiencia</label>
+      <button type="submit" class="btn btn-primary w-full">Crear cuenta →</button>
+    </form>
+    <p class="modal-footer">¿Ya tienes cuenta? <a href="#" onclick="closeModal('registerModal');openModal('loginModal')">Inicia sesión</a></p>
+  </div>
+</div>
+
+<div class="modal-overlay hidden" id="productModal">
+  <div class="modal modal-xl">
+    <button class="modal-close" onclick="closeModal('productModal')">×</button>
+    <div id="productModalContent"></div>
+  </div>
+</div>
+
+<div class="modal-overlay hidden" id="messageModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('messageModal')">×</button>
+    <h2>Enviar mensaje</h2>
+    <form onsubmit="sendMessage(event)">
+      <input type="hidden" id="msgRecipient" /><input type="hidden" id="msgProduct" />
+      <div class="form-group"><label>Mensaje</label><textarea id="msgContent" rows="4" required maxlength="1000" placeholder="Pregunta sobre el producto..."></textarea></div>
+      <button type="submit" class="btn btn-primary w-full">Enviar mensaje</button>
+    </form>
+  </div>
+</div>
+
+<div class="modal-overlay hidden" id="twoFAModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('twoFAModal')">×</button>
+    <h2>Configurar 2FA</h2>
+    <p>Escanea el código QR con tu app autenticadora (Google Authenticator, Authy, etc.)</p>
+    <div style="text-align:center;margin:20px 0"><img id="qrCodeImg" alt="QR 2FA" style="max-width:200px;border-radius:8px" /></div>
+    <p>O introduce este código manualmente: <code id="totpSecretText"></code></p>
+    <form onsubmit="verify2FA(event)">
+      <div class="form-group"><label>Código de verificación</label><input type="text" id="totpVerifyCode" maxlength="6" placeholder="6 dígitos" required /></div>
+      <button type="submit" class="btn btn-primary w-full">Verificar y activar</button>
+    </form>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="toast hidden"></div>
+
+<script src="/js/app.js"></script>
+</body>
+</html>
